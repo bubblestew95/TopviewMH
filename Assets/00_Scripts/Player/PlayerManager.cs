@@ -14,38 +14,35 @@ public class PlayerManager : MonoBehaviour
 
     #region Private Fields
 
-    // 플레이어 데이터 로드용 핸들
-    private AsyncOperationHandle<SO_PlayerData> playerDataHandle;
-
-    // 플레이어 기본 데이터
-    private SO_PlayerData playerDefaultData = null;
+    /// <summary>
+    /// 플레이어의 데이터를 관리하는 모듈
+    /// </summary>
+    private PlayerDataModule playerDataModule = null;
 
     #endregion
 
     #region Properties
+
+    public PlayerDataModule DataModule
+    {
+        get { return DataModule; }
+    }
+
     #endregion
 
     #region Public Methods
+
     #endregion
 
     #region Private Methods
 
-    private async void LoadPlayerData()
+    /// <summary>
+    /// 각종 모듈을 동적 할당하고 초기화하는 메서드
+    /// </summary>
+    private void InitializeModules()
     {
-        playerDataHandle = Addressables.LoadAssetAsync<SO_PlayerData>("PlayerDefaultData");
-
-        await playerDataHandle.Task;
-
-        if (playerDataHandle.Status == AsyncOperationStatus.Succeeded)
-        {
-            playerDefaultData = playerDataHandle.Result;
-
-            Debug.Log($"Player Health: {playerDefaultData.maxHealth}");
-        }
-        else
-        {
-            Debug.LogError("Failed to load PlayerDefaultData");
-        }
+        playerDataModule = new PlayerDataModule();
+        playerDataModule.Init();
     }
 
     #endregion
@@ -54,11 +51,12 @@ public class PlayerManager : MonoBehaviour
 
     private void Awake()
     {
+        InitializeModules();
     }
 
     private void Start()
     {
-        LoadPlayerData();
     }
+
     #endregion
 }

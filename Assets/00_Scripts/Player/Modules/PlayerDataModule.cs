@@ -1,0 +1,74 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+
+public class PlayerDataModule
+{
+    #region Public, Serialized Fields
+
+    #endregion
+
+    #region Private Fields
+
+    /// <summary>
+    /// 플레이어 데이터 로드용 핸들
+    /// </summary>
+    private AsyncOperationHandle<SO_PlayerData> playerDataHandle;
+
+    /// <summary>
+    /// 플레이어 기본 데이터
+    /// </summary>
+    private SO_PlayerData playerDefaultData = null;
+
+    #endregion
+
+    #region Properties
+
+    public SO_PlayerData PlayerDefaultData
+    {
+        get { return playerDefaultData; }
+    }
+
+    #endregion
+
+    #region Public Methods
+
+    public void Init()
+    {
+        LoadPlayerData();
+    }
+
+    #endregion
+
+    #region Private Methods
+
+    /// <summary>
+    /// 플레이어 데이터를 비동기적으로 로드하는 메서드
+    /// </summary>
+    /// <returns></returns>
+    private async void LoadPlayerData()
+    {
+        playerDataHandle = Addressables.LoadAssetAsync<SO_PlayerData>("PlayerDefaultData");
+
+        await playerDataHandle.Task;
+
+        if (playerDataHandle.Status == AsyncOperationStatus.Succeeded)
+        {
+            playerDefaultData = playerDataHandle.Result;
+
+            Debug.Log($"Player Default Data Loaded: Max Health = {playerDefaultData.maxHealth}");
+        }
+        else
+        {
+            Debug.LogError("Failed to load PlayerDefaultData");
+        }
+
+        Addressables.Release(playerDataHandle);
+    }
+
+    #endregion
+}
