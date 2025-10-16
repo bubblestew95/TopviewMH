@@ -1,4 +1,4 @@
-# MercRoguelike 프로젝트
+# TopviewMH 프로젝트
 
 이 문서는 Unity 게임 개발 프로젝트에서 Gemini cli를 효과적으로 활용하기 위한 지침을 담고 있습니다.
 

@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     #region Public, Serialized Fields
+    
     #endregion
 
     #region Private Fields
