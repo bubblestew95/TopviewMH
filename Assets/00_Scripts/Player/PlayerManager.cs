@@ -13,6 +13,8 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     private PlayerDataModule playerDataModule = null;
 
+    private PlayerStatusModule playerStatusModule = null;
+
     #endregion
 
     #region Properties
@@ -37,6 +39,9 @@ public class PlayerManager : MonoBehaviour
     {
         playerDataModule = new PlayerDataModule();
         playerDataModule.Init(this);
+
+        playerStatusModule = new PlayerStatusModule();
+        playerStatusModule.Init(this);
     }
 
     private void InitializeComponents()

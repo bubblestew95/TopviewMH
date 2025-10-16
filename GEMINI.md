@@ -13,29 +13,3 @@
 
 ## 2. 프로젝트 환경
 *   **Unity Version**: `6000.2.7f2`
-
-## 3. 스크립트 기본 포맷
-
-    #region Public, Serialized Fields
-
-    #endregion
-
-    #region Private Fields
-
-    #endregion
-
-    #region Properties
-
-    #endregion
-
-    #region Public Methods
-
-    #endregion
-
-    #region Private Methods
-
-    #endregion
-
-    #region Unity Callbacks
-
-    #endregion
