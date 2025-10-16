@@ -24,6 +24,8 @@ public class PlayerDataModule
     /// </summary>
     private SO_PlayerData playerDefaultData = null;
 
+    private PlayerManager playerManager = null;
+    
     #endregion
 
     #region Properties
@@ -37,8 +39,9 @@ public class PlayerDataModule
 
     #region Public Methods
 
-    public void Init()
+    public void Init(PlayerManager _manager)
     {
+        playerManager = _manager;
         LoadPlayerData();
     }
 

@@ -39,6 +39,30 @@ public class PlayerManager : MonoBehaviour
         playerDataModule.Init(this);
     }
 
+    private void InitializeComponents()
+    {
+        
+    }
+
+    /// <summary>
+    /// 플레이어의 입력 이벤트를 바인딩하는 메서드
+    /// </summary>
+    private void InitializeInputActions()
+    {
+        PlayerInputController inputController = GetComponent<PlayerInputController>();
+
+        if (inputController == null)
+        {
+            Debug.LogError($"PlayerInputController is Null");
+            return;
+        }
+
+        inputController.onMoveAction += (moveDir) =>
+        {
+            Debug.Log($"Move Dir : {moveDir}");
+        };
+    }
+
     #endregion
 
     #region Unity Callbacks
@@ -50,6 +74,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Start()
     {
+        InitializeInputActions();
     }
 
     #endregion
