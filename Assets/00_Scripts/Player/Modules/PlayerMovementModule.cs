@@ -8,7 +8,9 @@ public class PlayerMovementModule
 
     #region Private Fields
 
-    PlayerManager playerManager = null;
+    private PlayerManager playerManager = null;
+
+    private CharacterController characterController = null;
 
     #endregion
 
@@ -21,11 +23,23 @@ public class PlayerMovementModule
     public void Init(PlayerManager _manager)
     {
         playerManager = _manager;
+        characterController = playerManager.GetComponent<CharacterController>();
+    }
+
+    public void MoveToDirection(Vector2 _direction)
+    {
+        if (playerManager == null)
+            return;
+
+        Vector3 moveDirection = new Vector3(_direction.x, 0f, _direction.y).normalized;
+        characterController.Move(moveDirection * playerManager.StatusModule.MoveSpeed * Time.deltaTime);
     }
 
     #endregion
 
     #region Private Methods
+
+
 
     #endregion
 }

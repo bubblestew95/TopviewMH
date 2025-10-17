@@ -58,14 +58,25 @@ public class PlayerStatusModule
 
     #region Public Methods
 
-    public void Init(PlayerManager _manager)
+    public void InitManager(PlayerManager _manager)
     {
         playerManager = _manager;
 
+        
+    }
+    
+    public void InitValues()
+    {
+        if (playerManager == null || playerManager.DataModule.PlayerDefaultData == null)
+        {
+            Debug.LogError("PlayerStatusModule: PlayerManager or PlayerDefaultData is null. Cannot initialize values.");
+            return;
+        }
+        
         maxHealth = playerManager.DataModule.PlayerDefaultData.maxHealth;
         maxStamina = playerManager.DataModule.PlayerDefaultData.maxStamina;
         moveSpeed = playerManager.DataModule.PlayerDefaultData.moveSpeed;
-        
+
         currentHealth = maxHealth;
         currentStamina = maxStamina;
     }

@@ -8,12 +8,15 @@ public class PlayerManager : MonoBehaviour
 
     #region Private Fields
 
-    /// <summary>
-    /// 플레이어의 데이터를 관리하는 모듈
-    /// </summary>
+    // 모듈
     private PlayerDataModule playerDataModule = null;
 
     private PlayerStatusModule playerStatusModule = null;
+
+    private PlayerMovementModule playerMovementModule = null;
+
+    // 컴포넌트
+    private PlayerInputController playerInputController = null;
 
     #endregion
 
@@ -21,7 +24,17 @@ public class PlayerManager : MonoBehaviour
 
     public PlayerDataModule DataModule
     {
-        get { return DataModule; }
+        get { return playerDataModule; }
+    }
+
+    public PlayerStatusModule StatusModule
+    {
+        get { return playerStatusModule; }
+    }
+
+    public PlayerMovementModule MovementModule
+    {
+        get { return playerMovementModule; }
     }
 
     #endregion
@@ -41,7 +54,12 @@ public class PlayerManager : MonoBehaviour
         playerDataModule.Init(this);
 
         playerStatusModule = new PlayerStatusModule();
-        playerStatusModule.Init(this);
+        playerStatusModule.InitManager(this);
+
+        playerMovementModule = new PlayerMovementModule();
+        playerMovementModule.Init(this);
+
+        playerDataModule.OnPlayerDataLoaded += playerStatusModule.InitValues;
     }
 
     private void InitializeComponents()
@@ -54,18 +72,24 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     private void InitializeInputActions()
     {
-        PlayerInputController inputController = GetComponent<PlayerInputController>();
-
-        if (inputController == null)
+        playerInputController = GetComponent<PlayerInputController>();
+        
+        if (playerInputController == null)
         {
             Debug.LogError($"PlayerInputController is Null");
             return;
         }
 
-        inputController.onMoveAction += (moveDir) =>
+        // 이동 입력 이벤트 바인딩
         {
-            Debug.Log($"Move Dir : {moveDir}");
-        };
+            playerInputController.onMoveAction += (moveDir) =>
+            {
+                Debug.Log($"Move Dir : {moveDir}");
+                
+                playerMovementModule.MoveToDirection(moveDir);
+            };
+        }
+
     }
 
     #endregion

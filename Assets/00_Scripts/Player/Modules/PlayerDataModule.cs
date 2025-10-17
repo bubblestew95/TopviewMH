@@ -10,6 +10,11 @@ public class PlayerDataModule
 {
     #region Public, Serialized Fields
 
+    /// <summary>
+    /// 플레이어 데이터가 로드되었을 때 호출되는 이벤트
+    /// </summary>
+    public Action OnPlayerDataLoaded;
+
     #endregion
 
     #region Private Fields
@@ -63,6 +68,8 @@ public class PlayerDataModule
         {
             playerDefaultData = playerDataHandle.Result;
 
+            OnPlayerDataLoaded?.Invoke();
+            
             Debug.Log($"Player Default Data Loaded: Max Health = {playerDefaultData.maxHealth}");
         }
         else
