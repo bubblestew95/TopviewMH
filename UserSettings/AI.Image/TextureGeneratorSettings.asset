@@ -18,48 +18,48 @@ MonoBehaviour:
         serializedData:
         - key: 0
           value:
-            rid: 6856382280630272000
+            rid: 6856382339474784256
         - key: 1
           value:
-            rid: 6856382280630272001
+            rid: 6856382339474784257
         - key: 2
           value:
-            rid: 6856382280630272002
+            rid: 6856382339474784258
         - key: 3
           value:
-            rid: 6856382280630272003
+            rid: 6856382339474784259
         - key: 4
           value:
-            rid: 6856382280630272004
+            rid: 6856382339474784260
         - key: 5
           value:
-            rid: 6856382280630272005
+            rid: 6856382339474784261
       previewSettings:
         sizeFactor: 1
   references:
     version: 2
     RefIds:
-    - rid: 6856382280630272000
+    - rid: 6856382339474784256
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 94c4260f-b988-40e7-b3d3-435b9f449bd0
-    - rid: 6856382280630272001
+    - rid: 6856382339474784257
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 
-    - rid: 6856382280630272002
+    - rid: 6856382339474784258
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 
-    - rid: 6856382280630272003
+    - rid: 6856382339474784259
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 
-    - rid: 6856382280630272004
+    - rid: 6856382339474784260
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 
-    - rid: 6856382280630272005
+    - rid: 6856382339474784261
       type: {class: ModelSelection, ns: Unity.AI.Image.Services.Stores.States, asm: Unity.AI.Image}
       data:
         modelID: 

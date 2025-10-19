@@ -13,8 +13,7 @@ public class StateMachineBase<T> where T : System.Enum
 {
     private StateBase currentState = null;
 
-    private Dictionary<T, StateBase> stateMap =
-        new Dictionary<T, StateBase>();
+    private Dictionary<T, StateBase> stateMap = new Dictionary<T, StateBase>();
 
     public StateBase CurrentState
     {
@@ -48,6 +47,12 @@ public class StateMachineBase<T> where T : System.Enum
     public void ChangeState(T _stateType)
     {
         StateBase nextState = GetState(_stateType);
+
+        if(nextState == null)
+        {
+            Debug.LogWarning($"StateMachineBase: ChangeState - 상태 타입 {_stateType}에 해당하는 상태가 존재하지 않습니다.");
+            return;
+        }
 
         // 만약 바꾸려는 상태가 현재 상태와 동일한 상태라면 아무 행동도 안 하고 리턴.
         if (nextState == CurrentState)

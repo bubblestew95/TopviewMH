@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public abstract class StateBase
+public abstract class StateBase : ScriptableObject
 {
-    public abstract void OnEnterState();
-    public abstract void OnUpdateState();
-    public abstract void OnExitState();
+    public virtual void OnEnterState() { }
+    public virtual void OnUpdateState() { }
+    public virtual void OnExitState() { }
 }
