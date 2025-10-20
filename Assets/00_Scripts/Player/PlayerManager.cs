@@ -9,6 +9,8 @@ public class PlayerManager : MonoBehaviour
 {
     #region Public, Serialized Fields
 
+    
+
     #endregion
 
     #region Private Fields
@@ -142,6 +144,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Update()
     {
+        // 상태 머신 업데이트 루틴 수행.
         playerStateMachine.UpdateState();
     }
 

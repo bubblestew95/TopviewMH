@@ -1,7 +1,9 @@
 using UnityEngine;
 
+using EnumTypes;
+
 [CreateAssetMenu(fileName = "PlayerIdleState", menuName = "Scriptable Objects/States/Player/IdleState")]
-public class PlayerIdleState : StateBase
+public class PlayerIdleState : StateBase<PlayerStateType>
 {
     public override void OnEnterState()
     {

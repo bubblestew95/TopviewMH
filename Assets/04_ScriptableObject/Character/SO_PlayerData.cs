@@ -12,7 +12,7 @@ public class SO_PlayerData : ScriptableObject
     {
         public PlayerStateType stateType;
 
-        public StateBase stateInstance;
+        public StateBase<PlayerStateType> stateInstance;
     }
 
     #region Public, Serialized Fields

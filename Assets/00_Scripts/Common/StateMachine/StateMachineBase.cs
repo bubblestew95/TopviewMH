@@ -11,18 +11,58 @@ using EnumTypes;
 /// <typeparam name="T">어떤 대상의 상태인지 지정하는 열거형</typeparam>
 public class StateMachineBase<T> where T : System.Enum
 {
-    private StateBase currentState = null;
+    #region Private Fields
 
-    private Dictionary<T, StateBase> stateMap = new Dictionary<T, StateBase>();
+    /// <summary>
+    /// 현재 상태
+    /// </summary>
+    private StateBase<T> _currentState = null;
 
-    public StateBase CurrentState
+    /// <summary>
+    /// 현재 상태의 타입
+    /// </summary>
+    private T _currentStateType;
+
+    /// <summary>
+    /// 상태 타입과 상태 인스턴스의 매핑 딕셔너리
+    /// </summary>
+    /// <returns></returns>
+    private Dictionary<T, StateBase<T>> _stateMap = new Dictionary<T, StateBase<T>>();
+
+    #endregion
+
+    #region Properties
+
+    /// <summary>
+    /// 현재 상태
+    /// </summary>
+    /// <value></value>
+    public StateBase<T> CurrentState
     {
-        get { return currentState; }
+        get { return _currentState; }
     }
 
-    public StateBase GetState(T _stateType)
+    /// <summary>
+    /// 현재 상태 타입
+    /// </summary>
+    /// <value></value>
+    public T CurrentStateType
     {
-        if (stateMap.TryGetValue(_stateType, out StateBase state))
+        get { return _currentStateType; }
+    }
+    #endregion
+
+    #region Public Methods
+    
+    /// <summary>
+    /// 상태 타입에 해당하는 상태 인스턴스를 상태 맵에서 검색한 후 가져온다.
+    /// 만약 해당 타입의 상태가 존재하지 않는다면 null을 반환한다.
+    /// </summary>
+    /// <param name="_stateType">가져오고자 하는 상태 인스턴스의 타입</param>
+    /// <returns></returns>
+    public StateBase<T> GetState(T _stateType)
+    {
+        if (_stateMap.TryGetValue(_stateType, out StateBase<T> state))
         {
             return state;
         }
@@ -30,23 +70,32 @@ public class StateMachineBase<T> where T : System.Enum
         return null;
     }
 
-    public void AddState(T _stateType, StateBase _state)
+    /// <summary>
+    /// 상태 맵에 상태 타입 - 상태 인스턴스 를 추가한다.
+    /// </summary>
+    /// <param name="_stateType">추가하고자 하는 상태의 타입</param>
+    /// <param name="_state">추가하고자 하는 상태</param>
+    public void AddState(T _stateType, StateBase<T> _state)
     {
-        stateMap.TryAdd(_stateType, _state);
-    }
-
-    public void DeleteState(T _stateType)
-    {
-        stateMap.Remove(_stateType);
+        _stateMap.TryAdd(_stateType, _state);
     }
 
     /// <summary>
-    /// 상태 머신의 상태를 변화시킨다.
+    /// 상태 맵에서 특정 상태 타입에 해당하는 상태를 삭제한다.
+    /// </summary>
+    /// <param name="_stateType">삭제하고자 하는 상태의 타입</param>
+    public void DeleteState(T _stateType)
+    {
+        _stateMap.Remove(_stateType);
+    }
+
+    /// <summary>
+    /// 상태 머신의 현재 상태를 변화시킨다.
     /// </summary>
     /// <param name="_stateType">변화하고자 하는 상태 타입</param>
     public void ChangeState(T _stateType)
     {
-        StateBase nextState = GetState(_stateType);
+        StateBase<T> nextState = GetState(_stateType);
 
         if(nextState == null)
         {
@@ -60,19 +109,25 @@ public class StateMachineBase<T> where T : System.Enum
 
         // 먼저 현재 상태를 종료함.
         if (CurrentState != null)
-            currentState.OnExitState();
+            _currentState.OnExitState();
 
         // 다음 상태로 전환.
         if (nextState != null)
         {
-            currentState = nextState;
-            currentState.OnEnterState();
+            _currentState = nextState;
+            _currentStateType = _stateType;
+            _currentState.OnEnterState();
         }
     }
 
+    /// <summary>
+    /// 현재 상태의 업데이트 루틴을 수행한다.
+    /// </summary>
     public void UpdateState()
     {
-        if (currentState != null)
-            currentState.OnUpdateState();
+        if (_currentState != null)
+            _currentState.OnUpdateState();
     }
+
+    #endregion
 }
