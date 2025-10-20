@@ -2,12 +2,12 @@ using UnityEngine;
 
 public abstract class StateBase<T> : ScriptableObject where T : System.Enum
 {
-    private StateMachineBase<T> _stateMachine = null;
+    protected StateMachineBase<T> stateMachine = null;
 
     public StateMachineBase<T> StateMachine
     {
-        get { return _stateMachine; }
-        set { _stateMachine = value; }
+        get { return stateMachine; }
+        set { stateMachine = value; }
     }
 
     public virtual void OnEnterState() { }

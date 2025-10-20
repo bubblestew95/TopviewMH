@@ -23,6 +23,8 @@ public class StateMachineBase<T> where T : System.Enum
     /// </summary>
     private T _currentStateType;
 
+    private GameObject _ownerObject = null;
+
     /// <summary>
     /// 상태 타입과 상태 인스턴스의 매핑 딕셔너리
     /// </summary>
@@ -50,6 +52,13 @@ public class StateMachineBase<T> where T : System.Enum
     {
         get { return _currentStateType; }
     }
+
+    public GameObject OwnerObject
+    {
+        get { return _ownerObject; }
+        set { _ownerObject = value; }
+    }
+
     #endregion
 
     #region Public Methods
@@ -77,7 +86,10 @@ public class StateMachineBase<T> where T : System.Enum
     /// <param name="_state">추가하고자 하는 상태</param>
     public void AddState(T _stateType, StateBase<T> _state)
     {
-        _stateMap.TryAdd(_stateType, _state);
+        if(_stateMap.TryAdd(_stateType, _state))
+        {
+            _state.StateMachine = this;
+        }
     }
 
     /// <summary>

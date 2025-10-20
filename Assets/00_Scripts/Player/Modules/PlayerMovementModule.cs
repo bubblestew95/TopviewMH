@@ -8,13 +8,25 @@ public class PlayerMovementModule
 
     #region Private Fields
 
-    private PlayerManager playerManager = null;
+    private PlayerManager _playerManager = null;
 
-    private CharacterController characterController = null;
+    private CharacterController _characterController = null;
+
+    private Vector3 _moveDirection = Vector3.zero;
 
     #endregion
 
     #region Properties
+
+    public Vector3 MoveDirection
+    {
+        get { return _moveDirection; }
+        set
+        {
+            _moveDirection.x = value.x;
+            _moveDirection.z = value.y;
+        }
+    }
 
     #endregion
 
@@ -22,17 +34,14 @@ public class PlayerMovementModule
 
     public void Init(PlayerManager _manager)
     {
-        playerManager = _manager;
-        characterController = playerManager.GetComponent<CharacterController>();
+        _playerManager = _manager;
+        _characterController = _playerManager.GetComponent<CharacterController>();
     }
 
-    public void MoveToDirection(Vector2 _direction)
+    public void MovePlayer()
     {
-        if (playerManager == null)
-            return;
-
-        Vector3 moveDirection = new Vector3(_direction.x, 0f, _direction.y).normalized;
-        characterController.Move(moveDirection * playerManager.StatusModule.MoveSpeed * Time.deltaTime);
+        Vector3 movement = _moveDirection * _playerManager.DataModule.PlayerDefaultData.moveSpeed * Time.deltaTime;
+        _characterController.Move(movement);
     }
 
     #endregion

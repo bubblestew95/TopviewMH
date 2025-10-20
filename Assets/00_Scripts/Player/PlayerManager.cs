@@ -9,7 +9,7 @@ public class PlayerManager : MonoBehaviour
 {
     #region Public, Serialized Fields
 
-    
+
 
     #endregion
 
@@ -78,7 +78,7 @@ public class PlayerManager : MonoBehaviour
 
         // 상태 머신 초기화
         playerStateMachine = new StateMachineBase<PlayerStateType>();
-        InitializeStates();
+        playerStateMachine.OwnerObject = this.gameObject;
 
         playerDataModule.OnPlayerDefaultDataLoaded += playerStatusModule.InitValues;
         playerDataModule.OnPlayerDefaultDataLoaded += InitializeStates;
@@ -122,7 +122,7 @@ public class PlayerManager : MonoBehaviour
             {
                 Debug.Log($"Move Dir : {moveDir}");
 
-                playerMovementModule.MoveToDirection(moveDir);
+                playerMovementModule.MoveDirection = moveDir;
             };
         }
 
