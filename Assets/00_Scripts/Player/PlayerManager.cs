@@ -1,8 +1,15 @@
+using System.Collections.Generic;
+
 using UnityEngine;
+
+using EnumTypes;
+
 
 public class PlayerManager : MonoBehaviour
 {
     #region Public, Serialized Fields
+
+
 
     #endregion
 
@@ -14,6 +21,8 @@ public class PlayerManager : MonoBehaviour
     private PlayerStatusModule playerStatusModule = null;
 
     private PlayerMovementModule playerMovementModule = null;
+
+    private StateMachineBase<PlayerStateType> playerStateMachine = null;
 
     // 컴포넌트
     private PlayerInputController playerInputController = null;
@@ -37,6 +46,11 @@ public class PlayerManager : MonoBehaviour
         get { return playerMovementModule; }
     }
 
+    public StateMachineBase<PlayerStateType> StateMachine
+    {
+        get { return playerStateMachine; }
+    }
+
     #endregion
 
     #region Public Methods
@@ -50,21 +64,43 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     private void InitializeModules()
     {
+        // 데이터 모듈 초기화
         playerDataModule = new PlayerDataModule();
         playerDataModule.Init(this);
 
+        // 스탯 모듈 초기화
         playerStatusModule = new PlayerStatusModule();
         playerStatusModule.InitManager(this);
 
+        // 이동 모듈 초기화
         playerMovementModule = new PlayerMovementModule();
         playerMovementModule.Init(this);
 
-        playerDataModule.OnPlayerDataLoaded += playerStatusModule.InitValues;
+        // 상태 머신 초기화
+        playerStateMachine = new StateMachineBase<PlayerStateType>();
+        playerStateMachine.OwnerObject = this.gameObject;
+
+        playerDataModule.OnPlayerDefaultDataLoaded += playerStatusModule.InitValues;
+        playerDataModule.OnPlayerDefaultDataLoaded += InitializeStates;
     }
 
     private void InitializeComponents()
     {
-        
+
+    }
+
+    /// <summary>
+    /// 플레이어의 상태를 데이터 모듈에서 불러와 상태 머신에 등록하는 메서드
+    /// </summary>
+    private void InitializeStates()
+    {
+        foreach (var state in playerDataModule.PlayerDefaultData.playerStates)
+        {
+            playerStateMachine.AddState(state.stateType, state.stateInstance);
+        }
+
+        // 초기 상태를 Idle 상태로 설정
+        playerStateMachine.ChangeState(PlayerStateType.Idle);
     }
 
     /// <summary>
@@ -73,7 +109,7 @@ public class PlayerManager : MonoBehaviour
     private void InitializeInputActions()
     {
         playerInputController = GetComponent<PlayerInputController>();
-        
+
         if (playerInputController == null)
         {
             Debug.LogError($"PlayerInputController is Null");
@@ -85,8 +121,8 @@ public class PlayerManager : MonoBehaviour
             playerInputController.onMoveAction += (moveDir) =>
             {
                 Debug.Log($"Move Dir : {moveDir}");
-                
-                playerMovementModule.MoveToDirection(moveDir);
+
+                playerMovementModule.MoveDirection = moveDir;
             };
         }
 
@@ -104,6 +140,12 @@ public class PlayerManager : MonoBehaviour
     private void Start()
     {
         InitializeInputActions();
+    }
+
+    private void Update()
+    {
+        // 상태 머신 업데이트 루틴 수행.
+        playerStateMachine.UpdateState();
     }
 
     #endregion

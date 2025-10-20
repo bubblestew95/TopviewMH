@@ -15,7 +15,7 @@ public class PlayerInputController : MonoBehaviour
 
     #region Private Fields
 
-    private PlayerInput playerInput = null;
+    private PlayerInput _playerInput = null;
 
     #endregion
 
@@ -40,7 +40,7 @@ public class PlayerInputController : MonoBehaviour
 
     private void Awake()
     {
-        playerInput = GetComponent<PlayerInput>();
+        _playerInput = GetComponent<PlayerInput>();
     }
 
     #endregion
