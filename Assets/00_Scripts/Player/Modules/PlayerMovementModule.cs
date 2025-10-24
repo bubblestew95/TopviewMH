@@ -44,6 +44,17 @@ public class PlayerMovementModule
         _characterController.Move(movement);
     }
 
+    public void LookAt(Vector3 lookDirection)
+    {
+        if (lookDirection.sqrMagnitude > 0.01f)
+        {
+            Vector3 lookDir = new Vector3(lookDirection.x, 0f, lookDirection.z);
+            // Quaternion targetRotation = Quaternion.LookRotation(lookDir);
+            _playerManager.transform.rotation = Quaternion.LookRotation(lookDir);
+            // _playerManager.transform.rotation = Quaternion.Slerp(_playerManager.transform.rotation, targetRotation, 0.2f);
+        }
+    }
+
     #endregion
 
     #region Private Methods

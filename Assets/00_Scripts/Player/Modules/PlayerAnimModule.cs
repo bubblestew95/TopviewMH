@@ -44,6 +44,10 @@ public class PlayerAnimModule
         CahceAnimatorParameters();
     }
 
+    /// <summary>
+    /// 애니메이터의 이동 속도 파라미터를 설정하는 메서드.
+    /// </summary>
+    /// <param name="speed">이동 속도</param>
     public void SetMoveSpeed(float speed)
     {
         _playerAnimator.SetFloat(_hashMoveSpeed, speed);
