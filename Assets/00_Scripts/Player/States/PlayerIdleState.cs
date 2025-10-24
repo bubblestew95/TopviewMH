@@ -37,6 +37,7 @@ public class PlayerIdleState : StateBase<PlayerStateType>
         }
 
         _playerManager.MovementModule.MovePlayer();
+        _playerManager.AnimationModule.SetMoveSpeed(_playerManager.MovementModule.MoveDirection.magnitude);
     }
 
     #endregion

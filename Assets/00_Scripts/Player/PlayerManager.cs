@@ -24,6 +24,8 @@ public class PlayerManager : MonoBehaviour
 
     private StateMachineBase<PlayerStateType> playerStateMachine = null;
 
+    private PlayerAnimModule playerAnimModule = null;
+
     // 컴포넌트
     private PlayerInputController playerInputController = null;
 
@@ -51,6 +53,11 @@ public class PlayerManager : MonoBehaviour
         get { return playerStateMachine; }
     }
 
+    public PlayerAnimModule AnimationModule
+    {
+        get { return playerAnimModule; }
+    }
+
     #endregion
 
     #region Public Methods
@@ -75,6 +82,9 @@ public class PlayerManager : MonoBehaviour
         // 이동 모듈 초기화
         playerMovementModule = new PlayerMovementModule();
         playerMovementModule.Init(this);
+
+        playerAnimModule = new PlayerAnimModule();
+        playerAnimModule.Init(this);
 
         // 상태 머신 초기화
         playerStateMachine = new StateMachineBase<PlayerStateType>();
