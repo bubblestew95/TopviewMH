@@ -8,6 +8,7 @@ namespace EnumTypes
         Idle,
         Move,
         Attack,
+        Action,
         Damaged,
         Dead
     }

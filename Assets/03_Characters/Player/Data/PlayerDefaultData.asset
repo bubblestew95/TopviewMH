@@ -18,3 +18,5 @@ MonoBehaviour:
   playerStates:
   - stateType: 1
     stateInstance: {fileID: 11400000, guid: dea6b087d01201e40821dff9d0d68e1d, type: 2}
+  - stateType: 3
+    stateInstance: {fileID: 11400000, guid: 94b564c8fc259d24c84bf7a05e4d75e8, type: 2}

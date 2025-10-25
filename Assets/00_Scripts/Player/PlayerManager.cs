@@ -62,6 +62,25 @@ public class PlayerManager : MonoBehaviour
 
     #region Public Methods
 
+    /// <summary>
+    /// 플레이어 이동 시 필요한 각 메서드들을 일괄적으로 호출하는 메서드.
+    /// </summary>
+    public void HandleMovement()
+    {
+        // 플레이어 이동
+        MovementModule.MovePlayer();
+        // 플레이어 애니메이션 이동 속도 파라미터 설정
+        AnimationModule.SetMoveSpeed(MovementModule.MoveDirection.magnitude);
+        // 플레이어 이동 방향 바라보기
+        MovementModule.LookAt(MovementModule.MoveDirection);
+    }
+
+    public void HandleAttack()
+    {
+        // 공격 애니메이션 재생
+        StateMachine.ChangeState(PlayerStateType.Attack);
+    }
+
     #endregion
 
     #region Private Methods
@@ -135,6 +154,16 @@ public class PlayerManager : MonoBehaviour
                 Debug.Log($"Move Dir : {moveDir}");
 
                 playerMovementModule.MoveDirection = moveDir;
+            };
+        }
+
+        // 공격 입력 이벤트 바인딩
+        {
+            playerInputController.onAttackAction += () =>
+            {
+                Debug.Log($"Attack Input Received");
+
+                HandleAttack();
             };
         }
 

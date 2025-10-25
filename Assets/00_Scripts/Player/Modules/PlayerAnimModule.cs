@@ -23,6 +23,11 @@ public class PlayerAnimModule
     /// 이동 속도 파라미터 해시.
     /// </summary>
     private int _hashMoveSpeed = 0;
+
+    /// <summary>
+    /// 공격 파라미터 해시.
+    /// </summary>
+    private int _hashAttack = 0;
     #endregion
 
     #region Properties
@@ -53,6 +58,14 @@ public class PlayerAnimModule
         _playerAnimator.SetFloat(_hashMoveSpeed, speed);
     }
 
+    /// <summary>
+    /// 공격 애니메이션을 재생하는 메서드.
+    /// </summary>
+    public void PlayAttackAnimation()
+    {
+        _playerAnimator.SetTrigger(_hashAttack);
+    }
+
     #endregion
 
     #region Private Methods
@@ -63,6 +76,7 @@ public class PlayerAnimModule
     private void CahceAnimatorParameters()
     {
         _hashMoveSpeed = Animator.StringToHash("MoveSpeed");
+        _hashAttack = Animator.StringToHash("Attack");
     }
 
     #endregion

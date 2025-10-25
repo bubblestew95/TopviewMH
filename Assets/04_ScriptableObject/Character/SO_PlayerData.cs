@@ -4,6 +4,9 @@ using UnityEngine;
 
 using EnumTypes;
 
+/// <summary>
+/// 플레이어의 기본 데이터를 저장하는 스크립터블 오브젝트.
+/// </summary>
 [CreateAssetMenu(fileName = "SO_PlayerData", menuName = "Scriptable Objects/PlayerData")]
 public class SO_PlayerData : ScriptableObject
 {
