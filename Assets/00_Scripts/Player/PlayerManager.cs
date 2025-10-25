@@ -83,6 +83,7 @@ public class PlayerManager : MonoBehaviour
         playerMovementModule = new PlayerMovementModule();
         playerMovementModule.Init(this);
 
+        // 애니메이션 모듈 초기화
         playerAnimModule = new PlayerAnimModule();
         playerAnimModule.Init(this);
 
@@ -90,6 +91,7 @@ public class PlayerManager : MonoBehaviour
         playerStateMachine = new StateMachineBase<PlayerStateType>();
         playerStateMachine.OwnerObject = this.gameObject;
 
+        // 플레이어 기본 데이터 로드 완료 이벤트에 필요한 모듈들의 초기화 메서드 등록.
         playerDataModule.OnPlayerDefaultDataLoaded += playerStatusModule.InitValues;
         playerDataModule.OnPlayerDefaultDataLoaded += InitializeStates;
     }

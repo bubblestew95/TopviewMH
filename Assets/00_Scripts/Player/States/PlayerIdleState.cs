@@ -36,8 +36,11 @@ public class PlayerIdleState : StateBase<PlayerStateType>
             return;
         }
 
+        // 플레이어 이동
         _playerManager.MovementModule.MovePlayer();
+        // 플레이어 애니메이션 이동 속도 파라미터 설정
         _playerManager.AnimationModule.SetMoveSpeed(_playerManager.MovementModule.MoveDirection.magnitude);
+        // 플레이어 이동 방향 바라보기
         _playerManager.MovementModule.LookAt(_playerManager.MovementModule.MoveDirection);
     }
 
