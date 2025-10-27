@@ -27,12 +27,12 @@ public class PlayerDataModule
     /// <summary>
     /// 플레이어 데이터 로드용 핸들
     /// </summary>
-    private AsyncOperationHandle<SO_PlayerData> playerDataHandle;
+    private AsyncOperationHandle<SO_PlayerDefaultData> playerDataHandle;
 
     /// <summary>
     /// 플레이어 기본 데이터
     /// </summary>
-    private SO_PlayerData playerDefaultData = null;
+    private SO_PlayerDefaultData playerDefaultData = null;
 
     private PlayerManager playerManager = null;
     
@@ -40,7 +40,7 @@ public class PlayerDataModule
 
     #region Properties
 
-    public SO_PlayerData PlayerDefaultData
+    public SO_PlayerDefaultData PlayerDefaultData
     {
         get { return playerDefaultData; }
     }
@@ -65,7 +65,7 @@ public class PlayerDataModule
     /// <returns></returns>
     private async void LoadPlayerData()
     {
-        playerDataHandle = Addressables.LoadAssetAsync<SO_PlayerData>("PlayerDefaultData");
+        playerDataHandle = Addressables.LoadAssetAsync<SO_PlayerDefaultData>("PlayerDefaultData");
 
         await playerDataHandle.Task;
 

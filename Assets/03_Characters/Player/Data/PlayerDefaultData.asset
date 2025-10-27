@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dba9e2d2355361c4e8d28c773d3f115b, type: 3}
+  m_Script: {fileID: 11500000, guid: 6858d990746e2a644a8b29fdc3153cb1, type: 3}
   m_Name: PlayerDefaultData
   m_EditorClassIdentifier: Assembly-CSharp::SO_PlayerData
   maxHealth: 100
