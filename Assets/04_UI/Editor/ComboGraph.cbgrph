@@ -30,10 +30,11 @@ MonoBehaviour:
           Hash: e3c8bb8975f88d060cabf41bbd3ba353
         m_Name: 
         m_GraphNodeModels:
-        - rid: 6875061611148607732
-        - rid: 6875061611148607738
+        - rid: -2
+        - rid: -2
+        - rid: 6875061630858690959
         m_GraphWireModels:
-        - rid: 6875061611148607752
+        - rid: -2
         m_GraphStickyNoteModels: []
         m_GraphPlacematModels: []
         m_GraphVariableModels: []
@@ -43,10 +44,10 @@ MonoBehaviour:
         m_LocalSubgraphs: []
         m_LastKnownBounds:
           serializedVersion: 2
-          x: 159
-          y: 454
-          width: 883
-          height: 162
+          x: 189
+          y: 344
+          width: 292
+          height: 87
         m_GraphElementMetaData:
         - m_Guid:
             m_Value0: 16172249340265775229
@@ -72,10 +73,18 @@ MonoBehaviour:
             Hash: daff88ef4ca23a75d9cb63ea8ef4ab43
           m_Category: 2
           m_Index: 0
+        - m_Guid:
+            m_Value0: 11896588938009217006
+            m_Value1: 11215845444179083308
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: ee87e1b89b2c19a52c40fae301b0a69b
+          m_Category: 0
+          m_Index: 2
         m_EntryPoint:
-          rid: 6875061611148607732
+          rid: 6875061630858690959
         m_Graph:
-          rid: 6875061569323008457
+          rid: 6875061630858690958
     - rid: 6875061569323008456
       type: {class: SectionModel, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
       data:
@@ -88,20 +97,20 @@ MonoBehaviour:
         m_Version: 2
         m_Items: []
         m_Title: 
-    - rid: 6875061569323008457
-      type: {class: ComboGraph, ns: Editor.ComboGraph, asm: Editor.Combograph}
+    - rid: 6875061630858690958
+      type: {class: ComboGraph, ns: Editor.Combograph, asm: Editor.Combograph}
       data: 
-    - rid: 6875061611148607732
+    - rid: 6875061630858690959
       type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
       data:
         m_Guid:
-          m_Value0: 16172249340265775229
-          m_Value1: 16952523747569511348
+          m_Value0: 11896588938009217006
+          m_Value1: 11215845444179083308
         m_HashGuid:
           serializedVersion: 2
-          Hash: 7d409639175f6fe0b42b41b4877643eb
+          Hash: ee87e1b89b2c19a52c40fae301b0a69b
         m_Version: 2
-        m_Position: {x: 158.8836, y: 454.1877}
+        m_Position: {x: 46.28749, y: 419.2325}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -109,15 +118,9 @@ MonoBehaviour:
         m_State: 0
         m_InputConstantsById:
           m_KeyList:
-          - ReceiveFrom
-          - SkillData
-          - transitionStart
-          - transitionEnd
+          - comboData
           m_ValueList:
-          - rid: 6875061611148607733
-          - rid: 6875061611148607734
-          - rid: 6875061611148607735
-          - rid: 6875061611148607736
+          - rid: 6875061630858690960
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -132,116 +135,11 @@ MonoBehaviour:
           m_Color: {r: 0, g: 0, b: 0, a: 0}
           m_HasUserColor: 0
         m_Node:
-          rid: 6875061611148607737
-    - rid: 6875061611148607733
-      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 
-    - rid: 6875061611148607734
+          rid: 6875061630858690961
+    - rid: 6875061630858690960
       type: {class: 'Constant`1[[UnityEngine.ScriptableObject, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
       data:
         m_Value: {fileID: 0}
-    - rid: 6875061611148607735
-      type: {class: 'Constant`1[[System.Single, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 0
-    - rid: 6875061611148607736
-      type: {class: 'Constant`1[[System.Single, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 0
-    - rid: 6875061611148607737
-      type: {class: ComboNode, ns: Editor.Combograph, asm: Editor.Combograph}
+    - rid: 6875061630858690961
+      type: {class: StartComboNode, ns: Editor.Combograph, asm: Editor.Combograph}
       data: 
-    - rid: 6875061611148607738
-      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
-      data:
-        m_Guid:
-          m_Value0: 4414387246052849433
-          m_Value1: 7077179933216199645
-        m_HashGuid:
-          serializedVersion: 2
-          Hash: 19b7fed5cf0d433dddd3df1aa7313762
-        m_Version: 2
-        m_Position: {x: 684.7726, y: 457.2576}
-        m_Title: 
-        m_Tooltip: 
-        m_NodePreviewModel:
-          rid: -2
-        m_State: 0
-        m_InputConstantsById:
-          m_KeyList:
-          - ReceiveFrom
-          - SkillData
-          - transitionStart
-          - transitionEnd
-          m_ValueList:
-          - rid: 6875061611148607739
-          - rid: 6875061611148607740
-          - rid: 6875061611148607741
-          - rid: 6875061611148607742
-        m_InputPortInfos:
-          expandedPortsById:
-            m_KeyList: []
-            m_ValueList: 
-        m_OutputPortInfos:
-          expandedPortsById:
-            m_KeyList: []
-            m_ValueList: 
-        m_Collapsed: 0
-        m_CurrentModeIndex: 0
-        m_ElementColor:
-          m_Color: {r: 0, g: 0, b: 0, a: 0}
-          m_HasUserColor: 0
-        m_Node:
-          rid: 6875061611148607743
-    - rid: 6875061611148607739
-      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 
-    - rid: 6875061611148607740
-      type: {class: 'Constant`1[[UnityEngine.ScriptableObject, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: {fileID: 0}
-    - rid: 6875061611148607741
-      type: {class: 'Constant`1[[System.Single, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 0
-    - rid: 6875061611148607742
-      type: {class: 'Constant`1[[System.Single, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 0
-    - rid: 6875061611148607743
-      type: {class: ComboNode, ns: Editor.Combograph, asm: Editor.Combograph}
-      data: 
-    - rid: 6875061611148607752
-      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Guid:
-          m_Value0: 8447242502406733786
-          m_Value1: 4876259916213636057
-        m_HashGuid:
-          serializedVersion: 2
-          Hash: daff88ef4ca23a75d9cb63ea8ef4ab43
-        m_Version: 2
-        m_FromPortReference:
-          m_NodeModelGuid:
-            m_Value0: 16172249340265775229
-            m_Value1: 16952523747569511348
-          m_NodeModelHashGuid:
-            serializedVersion: 2
-            Hash: 7d409639175f6fe0b42b41b4877643eb
-          m_UniqueId: NextTo
-          m_PortDirection: 2
-          m_PortOrientation: 0
-          m_Title: 
-        m_ToPortReference:
-          m_NodeModelGuid:
-            m_Value0: 4414387246052849433
-            m_Value1: 7077179933216199645
-          m_NodeModelHashGuid:
-            serializedVersion: 2
-            Hash: 19b7fed5cf0d433dddd3df1aa7313762
-          m_UniqueId: ReceiveFrom
-          m_PortDirection: 1
-          m_PortOrientation: 0
-          m_Title: 
