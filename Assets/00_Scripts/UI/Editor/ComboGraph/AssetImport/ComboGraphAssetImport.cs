@@ -1,3 +1,4 @@
+using System.Linq;
 using Unity.GraphToolkit.Editor;
 using UnityEditor.AssetImporters;
 using UnityEngine;
@@ -12,6 +13,11 @@ namespace Editor.Combograph
         public override void OnImportAsset(AssetImportContext ctx)
         {
             var graph = GraphDatabase.LoadGraphForImporter<ComboGraph>(ctx.assetPath);
+        }
+
+        private void CompileGraph(ComboGraph graph)
+        {
+            var startNode = graph.GetNodes().OfType<StartComboNode>().FirstOrDefault();
         }
     }
 }
