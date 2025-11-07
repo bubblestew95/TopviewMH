@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 255692808d15425478b976964fc73067, type: 3}
   m_Name: SO_AttackComboData
   m_EditorClassIdentifier: Assembly-CSharp::SO_AttackComboData
-  animationName: 
+  attackAnimation: {fileID: 0}
   comboStartTime: 0.2
   comboEndTime: 0.5
-  nextCombos: []
+  nextCombos:
+  - nextComboData: {fileID: 0}
