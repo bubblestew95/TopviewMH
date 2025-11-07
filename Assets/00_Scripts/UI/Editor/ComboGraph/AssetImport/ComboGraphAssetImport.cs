@@ -17,7 +17,9 @@ namespace Editor.Combograph
 
         private void CompileGraph(ComboGraph graph)
         {
-            var startNode = graph.GetNodes().OfType<StartComboNode>().FirstOrDefault();
+            var startNode = graph.GetNodes().OfType<StartNode>().FirstOrDefault();
+
+            // startNode.GetNodeOptionByName(StartNode.comboDataOptionId).TryGetValue(out ScriptableObject comboData);
         }
     }
 }

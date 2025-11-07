@@ -21,9 +21,15 @@ namespace Editor.Combograph
             GraphDatabase.PromptInProjectBrowserToCreateNewAsset<ComboGraph>();
         }
 
+        
+        public override void OnGraphChanged(GraphLogger graphLogger)
+        {
+            CheckGraphErrors(graphLogger);
+        }
+
         private void CheckGraphErrors(GraphLogger infos)
         {
-            var startNode = GetNodes().OfType<StartComboNode>().ToList();
+            var startNode = GetNodes().OfType<StartNode>().ToList();
 
             switch (startNode.Count)
             {
@@ -35,14 +41,6 @@ namespace Editor.Combograph
                     break;
             }
         }
-
-        public override void OnGraphChanged(GraphLogger graphLogger)
-        {
-            CheckGraphErrors(graphLogger);
-        }
-
-        
-        
     }
 
 }
