@@ -21,6 +21,11 @@ public class PlayerIdleState : StateBase<PlayerStateType>
 
     public override void OnUpdateState()
     {
+        
+    }
+
+    public override void OnFixedUpdateState()
+    {
         _playerManager.HandleMovement();
     }
 

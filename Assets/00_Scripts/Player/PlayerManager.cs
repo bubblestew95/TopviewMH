@@ -189,5 +189,11 @@ public class PlayerManager : MonoBehaviour
         playerStateMachine.UpdateState();
     }
 
+    private void FixedUpdate()
+    {
+        // 상태 머신의 고정 업데이트 루틴 수행.
+        playerStateMachine.FixedUpdateState();
+    }
+
     #endregion
 }

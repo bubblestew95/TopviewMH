@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using EnumTypes;
+using System;
 
 /// <summary>
 /// 상태 머신의 기본 클래스
@@ -139,6 +140,12 @@ public class StateMachineBase<T> where T : System.Enum
     {
         if (_currentState != null)
             _currentState.OnUpdateState();
+    }
+
+    public void FixedUpdateState()
+    {
+        if (_currentState != null)
+            _currentState.OnFixedUpdateState();
     }
 
     #endregion

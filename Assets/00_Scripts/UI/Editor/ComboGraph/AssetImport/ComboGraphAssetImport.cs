@@ -15,6 +15,10 @@ namespace Editor.Combograph
             var graph = GraphDatabase.LoadGraphForImporter<ComboGraph>(ctx.assetPath);
         }
 
+        /// <summary>
+        /// 콤보 그래프의 내용을 콤보 데이터로 가공하여 저장합니다.
+        /// </summary>
+        /// <param name="graph"></param>
         private void CompileGraph(ComboGraph graph)
         {
             var startNode = graph.GetNodes().OfType<StartNode>().FirstOrDefault();

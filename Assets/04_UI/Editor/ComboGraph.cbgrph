@@ -29,7 +29,8 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: 23872854e663da7b8f2e4968b3763f86
         m_Name: 
-        m_GraphNodeModels: []
+        m_GraphNodeModels:
+        - rid: 6875061654689677542
         m_GraphWireModels: []
         m_GraphStickyNoteModels: []
         m_GraphPlacematModels: []
@@ -40,13 +41,21 @@ MonoBehaviour:
         m_LocalSubgraphs: []
         m_LastKnownBounds:
           serializedVersion: 2
-          x: 238
-          y: 299
-          width: 356
-          height: 571
-        m_GraphElementMetaData: []
+          x: 513
+          y: 148
+          width: 313
+          height: 213
+        m_GraphElementMetaData:
+        - m_Guid:
+            m_Value0: 6351767727248615188
+            m_Value1: 1811091198329198894
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 14a77146180326582e993f6cd9492219
+          m_Category: 4
+          m_Index: 0
         m_EntryPoint:
-          rid: -2
+          rid: 6875061654689677542
         m_Graph:
           rid: 6875061653328625676
     - rid: 6875061653328625675
@@ -63,4 +72,50 @@ MonoBehaviour:
         m_Title: 
     - rid: 6875061653328625676
       type: {class: ComboGraph, ns: Editor.Combograph, asm: Editor.Combograph}
+      data: 
+    - rid: 6875061654689677542
+      type: {class: UserContextNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 6351767727248615188
+          m_Value1: 1811091198329198894
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 14a77146180326582e993f6cd9492219
+        m_Version: 2
+        m_Position: {x: 512.5349, y: 147.52487}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_comboData
+          m_ValueList:
+          - rid: 6875061654689677543
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Blocks: []
+        m_BlockGuids: []
+        m_Subtitle: 
+        m_Node:
+          rid: 6875061654689677544
+    - rid: 6875061654689677543
+      type: {class: 'Constant`1[[UnityEngine.ScriptableObject, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 6875061654689677544
+      type: {class: StartNode, ns: Editor.Combograph, asm: Editor.Combograph}
       data: 

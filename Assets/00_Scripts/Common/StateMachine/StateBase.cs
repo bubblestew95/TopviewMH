@@ -12,5 +12,6 @@ public abstract class StateBase<T> : ScriptableObject where T : System.Enum
 
     public virtual void OnEnterState() { }
     public virtual void OnUpdateState() { }
+    public virtual void OnFixedUpdateState() { }
     public virtual void OnExitState() { }
 }

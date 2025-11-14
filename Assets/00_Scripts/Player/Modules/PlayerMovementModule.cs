@@ -10,7 +10,7 @@ public class PlayerMovementModule
 
     private PlayerManager _playerManager = null;
 
-    private CharacterController _characterController = null;
+    private Rigidbody _rigidbody = null;
 
     private Vector3 _moveDirection = Vector3.zero;
 
@@ -35,13 +35,15 @@ public class PlayerMovementModule
     public void Init(PlayerManager _manager)
     {
         _playerManager = _manager;
-        _characterController = _playerManager.GetComponent<CharacterController>();
+        _rigidbody = _playerManager.GetComponent<Rigidbody>();
     }
 
     public void MovePlayer()
     {
-        Vector3 movement = _moveDirection * _playerManager.DataModule.PlayerDefaultData.moveSpeed * Time.deltaTime;
-        _characterController.Move(movement);
+        Vector3 movement = _rigidbody.position + _moveDirection * _playerManager.DataModule.PlayerDefaultData.moveSpeed * Time.fixedDeltaTime;
+        _rigidbody.MovePosition(movement);
+
+        Debug.Log(movement);
     }
 
     public void LookAt(Vector3 lookDirection)
@@ -49,9 +51,7 @@ public class PlayerMovementModule
         if (lookDirection.sqrMagnitude > 0.01f)
         {
             Vector3 lookDir = new Vector3(lookDirection.x, 0f, lookDirection.z);
-            // Quaternion targetRotation = Quaternion.LookRotation(lookDir);
-            _playerManager.transform.rotation = Quaternion.LookRotation(lookDir);
-            // _playerManager.transform.rotation = Quaternion.Slerp(_playerManager.transform.rotation, targetRotation, 0.2f);
+            _rigidbody.rotation = Quaternion.LookRotation(lookDir);
         }
     }
 

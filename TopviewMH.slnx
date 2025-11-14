@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.GraphToolkit.Samples.TextureMaker.Editor.csproj" />
+  <Project Path="Utility.Graph.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Editor.Combograph.csproj" />
+</Solution>
