@@ -1,0 +1,243 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 61
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 790b4d75d92f4b0984310a268dbd952f, type: 3}
+  m_Name: ComboGraph
+  m_EditorClassIdentifier: Unity.GraphToolkit.Editor::Unity.GraphToolkit.Editor.Implementation.GraphObjectImp
+  m_GraphModel:
+    rid: 6875061653328625674
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6875061653328625674
+      type: {class: GraphModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 8924555452493629219
+          m_Value1: 9673581037535964815
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 23872854e663da7b8f2e4968b3763f86
+        m_Name: 
+        m_GraphNodeModels:
+        - rid: 6875061888559350050
+        - rid: 6875061888559350053
+        m_GraphWireModels: []
+        m_GraphStickyNoteModels: []
+        m_GraphPlacematModels: []
+        m_GraphVariableModels: []
+        m_GraphPortalModels: []
+        m_SectionModels:
+        - rid: 6875061653328625675
+        m_LocalSubgraphs: []
+        m_LastKnownBounds:
+          serializedVersion: 2
+          x: 171
+          y: 489
+          width: 907
+          height: 329
+        m_GraphElementMetaData:
+        - m_Guid:
+            m_Value0: 11469458766057730140
+            m_Value1: 15176833939523300885
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 5c70dcdcfab32b9f15ee60c40ef29ed2
+          m_Category: 4
+          m_Index: 0
+        - m_Guid:
+            m_Value0: 12933390220955023645
+            m_Value1: 4990088454845637409
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 1df988c5e1a17cb32123dad4025b4045
+          m_Category: 4
+          m_Index: 1
+        m_EntryPoint:
+          rid: 6875061888559350050
+        m_Graph:
+          rid: 6875061653328625676
+    - rid: 6875061653328625675
+      type: {class: SectionModel, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Guid:
+          m_Value0: 10848239090647899098
+          m_Value1: 12038140988738620134
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: da1b93fcf9af8c96e6cad5cd721110a7
+        m_Version: 2
+        m_Items: []
+        m_Title: 
+    - rid: 6875061653328625676
+      type: {class: ComboGraph, ns: Editor.Combograph, asm: Editor.Combograph}
+      data: 
+    - rid: 6875061888559350050
+      type: {class: UserContextNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 11469458766057730140
+          m_Value1: 15176833939523300885
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 5c70dcdcfab32b9f15ee60c40ef29ed2
+        m_Version: 2
+        m_Position: {x: 170.60251, y: 489.325}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_comboData
+          m_ValueList:
+          - rid: 6875061888559350051
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Blocks:
+        - rid: 6875061888559350057
+        m_BlockGuids:
+        - serializedVersion: 2
+          Hash: 7df5dd45b9be634348c9de6bb5e4cf3a
+        m_Subtitle: 
+        m_Node:
+          rid: 6875061888559350052
+    - rid: 6875061888559350051
+      type: {class: 'Constant`1[[UnityEngine.ScriptableObject, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: {fileID: 11400000, guid: ab9011cb56f90144490205956e4fbfb7, type: 2}
+    - rid: 6875061888559350052
+      type: {class: StartNode, ns: Editor.Combograph, asm: Editor.Combograph}
+      data: 
+    - rid: 6875061888559350053
+      type: {class: UserContextNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 12933390220955023645
+          m_Value1: 4990088454845637409
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 1df988c5e1a17cb32123dad4025b4045
+        m_Version: 2
+        m_Position: {x: 829.20746, y: 525.0325}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_comboName
+          - __option_skillData
+          m_ValueList:
+          - rid: 6875061888559350054
+          - rid: 6875061888559350055
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Blocks: []
+        m_BlockGuids: []
+        m_Subtitle: 
+        m_Node:
+          rid: 6875061888559350056
+    - rid: 6875061888559350054
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: New Combo
+    - rid: 6875061888559350055
+      type: {class: 'Constant`1[[UnityEngine.ScriptableObject, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: {fileID: 11400000, guid: 5ba78f5c5ff815b4f9287c8ca4a99ed8, type: 2}
+    - rid: 6875061888559350056
+      type: {class: ComboContextNode, ns: Editor.Combograph, asm: Editor.Combograph}
+      data: 
+    - rid: 6875061888559350057
+      type: {class: UserBlockNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 4855934526185928061
+          m_Value1: 4237857242228902216
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 7df5dd45b9be634348c9de6bb5e4cf3a
+        m_Version: 2
+        m_Position: {x: 0, y: 0}
+        m_Title: UserBlockNodeModelImp
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_InputSize
+          - Input0
+          m_ValueList:
+          - rid: 6875061888559350058
+          - rid: 6875061898676011014
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_ContextNodeModel:
+          rid: 6875061888559350050
+        m_Node:
+          rid: 6875061888559350060
+    - rid: 6875061888559350058
+      type: {class: 'Constant`1[[System.Int32, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 1
+    - rid: 6875061888559350060
+      type: {class: NextComboBlock, ns: Editor.Combograph, asm: Editor.Combograph}
+      data: 
+    - rid: 6875061898676011014
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Editor.Combograph.NextComboBlock+ComboInputType, Editor.Combograph,
+              Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Editor.Combograph.NextComboBlock+ComboInputType, Editor.Combograph,
+            Version=0.0.0.0, Culture=neutral, PublicKeyToken=null

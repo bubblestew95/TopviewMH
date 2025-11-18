@@ -2,7 +2,7 @@ using System;
 using Unity.GraphToolkit.Editor;
 using UnityEngine;
 
-namespace Editor.Combograph
+namespace TopviewMH.Editor.Combograph
 {
     [Serializable]
     public class StartNode : ContextNode

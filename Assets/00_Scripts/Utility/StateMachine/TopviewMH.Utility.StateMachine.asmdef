@@ -1,0 +1,16 @@
+{
+    "name": "TopviewMH.Utility.StateMachine",
+    "rootNamespace": "TopviewMH.Utility.StateMachine",
+    "references": [
+        "GUID:142405bd79aa63b49adbd499321924c7"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

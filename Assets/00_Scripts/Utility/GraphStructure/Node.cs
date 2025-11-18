@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
-namespace Utility.Graph
+namespace TopviewMH.Utility.Graph
 {
     /// <summary>
     /// 노드를 표현하는 제네릭 클래스입니다.

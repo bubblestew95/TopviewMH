@@ -1,0 +1,18 @@
+{
+    "name": "TopviewMH.Editor",
+    "rootNamespace": "TopviewMH.Editor",
+    "references": [
+        "GUID:1f2c522e6e736bc48bc258efef454a6e"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

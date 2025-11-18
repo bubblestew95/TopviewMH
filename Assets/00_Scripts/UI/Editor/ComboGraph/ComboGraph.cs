@@ -1,13 +1,11 @@
 using System;
 using System.Linq;
 
-using UnityEngine;
 using UnityEditor;
-using Unity.GraphToolkit;
 using Unity.GraphToolkit.Editor;
 
 
-namespace Editor.Combograph
+namespace TopviewMH.Editor.Combograph
 {
     [Graph(AssetExtension)]
     [Serializable]

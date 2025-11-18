@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Utility.Graph
+namespace TopviewMH.Utility.Graph
 {
     /// <summary>
     /// 방향 그래프를 나타내는 클래스입니다.

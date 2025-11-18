@@ -2,7 +2,7 @@ using System;
 using Unity.GraphToolkit.Editor;
 using UnityEngine;
 
-namespace Editor.Combograph
+namespace TopviewMH.Editor.Combograph
 {
     [Serializable]
     [UseWithContext(typeof(ComboContextNode), typeof(StartNode))]
@@ -15,7 +15,11 @@ namespace Editor.Combograph
             HeavyAttack,
         }
 
-        const string inputSizeId = "InputSize";
+        internal const string toNextComboId = "NextCombo";
+
+        internal const string inputTypeId = "Input";
+        
+        private const string inputSizeId = "InputSize";
 
         protected override void OnDefineOptions(IOptionDefinitionContext context)
         {
@@ -33,11 +37,13 @@ namespace Editor.Combograph
 
             for (int i = 0; i < inputPortCount; i++)
             {
-                context.AddInputPort<ComboInputType>($"InputActions {i + 1}")
+                context.AddInputPort<ComboInputType>(inputTypeId + $"{i}")
+                    .WithDisplayName($"Input Actions {i}")
                     .Build();
             }
 
-            context.AddOutputPort("NextCombo")
+            context.AddOutputPort(toNextComboId)
+                .WithDisplayName("To Next Combo")
                 .WithConnectorUI(PortConnectorUI.Arrowhead)
                 .Build();
         }

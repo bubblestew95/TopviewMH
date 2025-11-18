@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Utility.Graph
+namespace TopviewMH.Utility.Graph
 {
     public class Edge <T> where T : class
     {

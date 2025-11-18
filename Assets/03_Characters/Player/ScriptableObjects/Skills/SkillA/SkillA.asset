@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: 
   multiplier: 0
-  animationClip: {fileID: 1827226128182048838, guid: 5729b70d60fdcac45bd03f32c0b8dbea, type: 3}
+  animationClip: {fileID: 1827226128182048838, guid: 5a1a6cd3b07227d4291a52440352f908, type: 3}
   animationTime: 0
+  skillActions:
+  - {fileID: 11400000, guid: de7b5738a69d0c542be07e9d6b7a779e, type: 2}

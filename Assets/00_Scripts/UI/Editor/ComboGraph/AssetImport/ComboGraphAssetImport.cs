@@ -3,9 +3,9 @@ using Unity.GraphToolkit.Editor;
 using UnityEditor.AssetImporters;
 using UnityEngine;
 
-using Utility.Graph;
+using TopviewMH.Utility.Graph;
 
-namespace Editor.Combograph
+namespace TopviewMH.Editor.Combograph
 {
     [ScriptedImporter(1, ComboGraph.AssetExtension)]
     public class ComboGraphAssetImport : ScriptedImporter
@@ -13,6 +13,8 @@ namespace Editor.Combograph
         public override void OnImportAsset(AssetImportContext ctx)
         {
             var graph = GraphDatabase.LoadGraphForImporter<ComboGraph>(ctx.assetPath);
+
+
         }
 
         /// <summary>
@@ -23,7 +25,9 @@ namespace Editor.Combograph
         {
             var startNode = graph.GetNodes().OfType<StartNode>().FirstOrDefault();
 
-            // startNode.GetNodeOptionByName(StartNode.comboDataOptionId).TryGetValue(out ScriptableObject comboData);
+            startNode.GetNodeOptionByName(StartNode.comboDataOptionId).TryGetValue(out ScriptableObject data);
+
+
         }
     }
 }

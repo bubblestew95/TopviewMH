@@ -1,30 +1,32 @@
 using System;
-using System.Collections.Generic;
 using Unity.GraphToolkit.Editor;
 
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-namespace Editor.Combograph
+namespace TopviewMH.Editor.Combograph
 {
     [Serializable]
     public class ComboContextNode : ContextNode
     {
+        internal const string comboNameId = "comboName";
+        internal const string skillDataId = "skillData";
+        internal const string fromPrevComboId = "fromPrevCombo";
+        
         protected override void OnDefineOptions(IOptionDefinitionContext context)
         {
-            context.AddOption<string>("comboName")
+            context.AddOption<string>(comboNameId)
                 .WithDisplayName("Combo Name")
                 .WithDefaultValue("New Combo")
                 .Build();
             
-            context.AddOption<ScriptableObject>("skillData")
+            context.AddOption<ScriptableObject>(skillDataId)
                 .WithDisplayName("Skill Data")
                 .WithDefaultValue(null)
                 .Build();
         }
         protected override void OnDefinePorts(IPortDefinitionContext context)
         {
-            context.AddInputPort("fromPreviousCombo")
+            context.AddInputPort(fromPrevComboId)
                 .WithDisplayName(string.Empty)
                 .Build();
         }
