@@ -2,24 +2,19 @@ using System;
 using Unity.GraphToolkit.Editor;
 using UnityEngine;
 
+using TopviewMH.Input;
+
 namespace TopviewMH.Editor.Combograph
 {
     [Serializable]
     [UseWithContext(typeof(ComboContextNode), typeof(StartNode))]
     public class NextComboBlock : BlockNode
     {
-        [Serializable]
-        internal enum ComboInputType
-        {
-            LightAttack,
-            HeavyAttack,
-        }
-
         internal const string toNextComboId = "NextCombo";
 
         internal const string inputTypeId = "Input";
         
-        private const string inputSizeId = "InputSize";
+        internal const string inputSizeId = "InputSize";
 
         protected override void OnDefineOptions(IOptionDefinitionContext context)
         {
@@ -37,7 +32,7 @@ namespace TopviewMH.Editor.Combograph
 
             for (int i = 0; i < inputPortCount; i++)
             {
-                context.AddInputPort<ComboInputType>(inputTypeId + $"{i}")
+                context.AddInputPort<EInputTypes>($"{inputTypeId}{i}")
                     .WithDisplayName($"Input Actions {i}")
                     .Build();
             }

@@ -2,8 +2,8 @@
     "name": "TopviewMH.Skill",
     "rootNamespace": "TopviewMH.Skill",
     "references": [
-        "GUID:db9f729b715e15c4a9ce6452cd2b9f99",
-        "GUID:fba9551365adbff4b977de59900a85bf"
+        "GUID:fba9551365adbff4b977de59900a85bf",
+        "GUID:33cc2261b312576439f37a4609007a4f"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

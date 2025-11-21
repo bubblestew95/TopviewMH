@@ -6,5 +6,6 @@
   <Project Path="TopviewMH.Player.csproj" />
   <Project Path="TopviewMH.Utility.Graph.csproj" />
   <Project Path="TopviewMH.Editor.Combograph.csproj" />
+  <Project Path="TopviewMH.Input.csproj" />
   <Project Path="TopviewMH.Utility.StateMachine.csproj" />
 </Solution>

@@ -3,34 +3,37 @@ using UnityEngine;
 
 namespace TopviewMH.Utility.Graph
 {
-    /// <summary>
-    /// 방향 그래프를 나타내는 클래스입니다.
-    /// </summary>
-    public class DirectedGraph<T> where T : class
+    /// <typeparam name="TNodeData">각 노드의 데이터 타입</typeparam>
+    /// <typeparam name="TEdgeData">각 엣지의 데이터 타입</typeparam>
+    public class DirectedGraph<TNodeData, TEdgeData> where TNodeData : class
     {
-        public Dictionary<string, Node<T>> AllNodesMap { get; private set; }
+        public Dictionary<string, Node<TNodeData, TEdgeData>> AllNodesMap { get; private set; }
 
         public DirectedGraph()
         {
-            AllNodesMap = new Dictionary<string, Node<T>>();
+            AllNodesMap = new Dictionary<string, Node<TNodeData, TEdgeData>>();
         }
 
         /// <summary>
         /// 그래프에 노드를 추가합니다.
+        /// 만약 중복되는 id의 노드가 이미 그래프 내에 있다면, 추가하지 않는다.
         /// </summary>
         /// <param name="id">추가하고자 하는 노드의 id</param>
         /// <param name="data">노드에 들어갈 데이터</param>
-        public void AddNode(string id, T data)
+        /// <returns>성공 시 True.</returns>
+        public bool AddNode(string id, TNodeData data)
         {
             if (AllNodesMap.ContainsKey(id))
             {
                 Debug.LogWarning($"[DirectedGraph] 노드 추가 실패: 이미 동일한 ID를 가진 노드가 존재합니다. ID: {id}");
-                return;
+                return false;
             }
 
-            Node<T> newNode = new Node<T>(id, data);
+            Node<TNodeData, TEdgeData> newNode = new Node<TNodeData, TEdgeData>(id, data);
 
             AllNodesMap.Add(id, newNode);
+
+            return true;
         }
 
         /// <summary>
@@ -45,12 +48,12 @@ namespace TopviewMH.Utility.Graph
                 return;
             }
 
-            Node<T> nodeToDelete = AllNodesMap[id];
+            Node<TNodeData, TEdgeData> nodeToDelete = AllNodesMap[id];
 
             // 모든 노드에서 이 노드로 향하는 엣지 제거
             foreach (var nodePair in AllNodesMap)
             {
-                Node<T> node = nodePair.Value;
+                Node<TNodeData, TEdgeData> node = nodePair.Value;
                 node.OutgoingEdges.RemoveAll(edge => edge.To == nodeToDelete);
             }
 
@@ -63,7 +66,8 @@ namespace TopviewMH.Utility.Graph
         /// </summary>
         /// <param name="fromId">엣지의 출발점</param>
         /// <param name="toId">엣지의 목적점</param>
-        public void AddEdge(string fromId, string toId)
+        /// <param name="data">엣지에 들어갈 데이터</param>
+        public void AddEdge(string fromId, string toId, TEdgeData data)
         {
             if (!AllNodesMap.ContainsKey(fromId) || !AllNodesMap.ContainsKey(toId))
             {
@@ -71,8 +75,8 @@ namespace TopviewMH.Utility.Graph
                 return;
             }
 
-            Node<T> fromNode = AllNodesMap[fromId];
-            Node<T> toNode = AllNodesMap[toId];
+            Node<TNodeData, TEdgeData> fromNode = AllNodesMap[fromId];
+            Node<TNodeData, TEdgeData> toNode = AllNodesMap[toId];
 
             // 이미 동일한 엣지가 있다면, 엣지를 추가하지 않음.
             foreach (var edge in fromNode.OutgoingEdges)
@@ -84,8 +88,18 @@ namespace TopviewMH.Utility.Graph
                 }
             }
 
-            Edge<T> newEdge = new Edge<T>(fromNode, toNode);
+            Edge<TNodeData, TEdgeData> newEdge = new Edge<TNodeData, TEdgeData>(fromNode, toNode, data);
             fromNode.OutgoingEdges.Add(newEdge);
+        }
+
+        /// <summary>
+        /// 그래프에 엣지를 추가합니다. 엣지 데이터에는 default 값이 들어갑니다.
+        /// </summary>
+        /// <param name="fromId">엣지의 출발점</param>
+        /// <param name="toId">엣지의 목적점</param>
+        public void AddEdge(string fromId, string toId)
+        {
+            AddEdge(fromId, toId, default(TEdgeData));
         }
 
         /// <summary>
@@ -101,8 +115,8 @@ namespace TopviewMH.Utility.Graph
                 return;
             }
 
-            Node<T> fromNode = AllNodesMap[fromId];
-            Node<T> toNode = AllNodesMap[toId];
+            Node<TNodeData, TEdgeData> fromNode = AllNodesMap[fromId];
+            Node<TNodeData, TEdgeData> toNode = AllNodesMap[toId];
 
             fromNode.OutgoingEdges.RemoveAll(edge => edge.To == toNode);
         }
@@ -114,7 +128,7 @@ namespace TopviewMH.Utility.Graph
         {
             foreach (var nodePair in AllNodesMap)
             {
-                Node<T> node = nodePair.Value;
+                Node<TNodeData, TEdgeData> node = nodePair.Value;
                 node.OutgoingEdges.Clear();
             }
 

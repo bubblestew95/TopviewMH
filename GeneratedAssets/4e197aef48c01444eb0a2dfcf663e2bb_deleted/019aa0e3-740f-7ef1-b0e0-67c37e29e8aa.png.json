@@ -1,0 +1,20 @@
+{
+    "asset": "4e197aef48c01444eb0a2dfcf663e2bb",
+    "fileName": "019aa0e3-740f-7ef1-b0e0-67c37e29e8aa.png",
+    "prompt": "cute slime monster",
+    "negativePrompt": "",
+    "model": "5b5b2af1-6ea4-4266-b087-cc9f3bf4f450",
+    "modelName": "Flux.1 Dev",
+    "customSeed": -1,
+    "w3CTraceId": "ca314203324d6471d7e820297be16323",
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0
+}

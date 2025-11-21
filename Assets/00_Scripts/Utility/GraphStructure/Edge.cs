@@ -2,15 +2,17 @@ using UnityEngine;
 
 namespace TopviewMH.Utility.Graph
 {
-    public class Edge <T> where T : class
+    public class Edge <TNodeData, TEdgeData> where TNodeData : class
     {
-        public Node<T> From { get; private set; }
-        public Node<T> To { get; private set; }
+        public Node<TNodeData, TEdgeData> From { get; private set; }
+        public Node<TNodeData, TEdgeData> To { get; private set; }
+        public TEdgeData Data { get; private set; }
 
-        public Edge(Node<T> from, Node<T> to)
+        public Edge(Node<TNodeData, TEdgeData> from, Node<TNodeData, TEdgeData> to, TEdgeData data)
         {
             From = from;
             To = to;
+            Data = data;
         }
     }
 }
